@@ -258,6 +258,7 @@
       betrayerCount: 0,
       turnTimerSetting: 60, // 0 | 60 | 120
       lobbyPlayers: [],
+      spectators: [],
       viewedPlayerIdx: 0,
       moveMode: false,
       fuelMoveCardIdx: -1,
@@ -299,6 +300,7 @@
         betrayerCount: appState.betrayerCount,
         turnTimerSetting: appState.turnTimerSetting,
         lobbyPlayers: appState.lobbyPlayers,
+        spectators: appState.spectators || [],
         draftByPlayer: draftState ? draftState.byPlayer : null,
         game: appState.game
       };
@@ -403,6 +405,7 @@
       appState.betrayerCount = msg.betrayerCount;
       appState.turnTimerSetting = msg.turnTimerSetting;
       appState.lobbyPlayers = msg.lobbyPlayers || [];
+      appState.spectators = msg.spectators || [];
       if (msg.draftByPlayer) {
         if (!draftState) draftState = { byPlayer: msg.draftByPlayer, timeLeft: 60, timerId: null };
         else draftState.byPlayer = msg.draftByPlayer;
@@ -435,13 +438,42 @@
           hostConns.push(conn);
           conn.on('data', function (data) {
             if (data && data.type === 'JOIN') {
-              var exists = appState.lobbyPlayers.some(function (p) { return p.id === data.player.id; });
-              if (!exists && appState.lobbyPlayers.length < 7) {
-                appState.lobbyPlayers.push(data.player);
-                showToast('👤 ' + data.player.name + ' đã vào phòng!', 'good');
+              if (appState.screen === 'lobby') {
+                var exists = appState.lobbyPlayers.some(function (p) { return p.id === data.player.id; });
+                if (!exists && appState.lobbyPlayers.length < 7) {
+                  appState.lobbyPlayers.push(data.player);
+                  showToast('👤 ' + data.player.name + ' đã vào phòng!', 'good');
+                }
+                broadcastState();
+                render();
+              } else {
+                var inGame = appState.game && appState.game.players.some(function (p) { return p.id === data.player.id; });
+                if (!inGame) {
+                  appState.spectators = appState.spectators || [];
+                  if (!appState.spectators.some(function (s) { return s.id === data.player.id; })) {
+                    appState.spectators.push({ id: data.player.id, name: data.player.name });
+                    showToast('👁️ ' + data.player.name + ' đã vào xem trận!', 'info');
+                  }
+                }
                 broadcastState();
                 render();
               }
+            } else if (data && data.type === 'DRAFT_CONFIRM' && draftState) {
+              var dEntry = draftState.byPlayer[data.playerId];
+              if (dEntry) {
+                dEntry.selectedIds = data.selectedIds || dEntry.selectedIds;
+                dEntry.confirmed = true;
+                var allDone = appState.lobbyPlayers.every(function (lp) {
+                  return draftState.byPlayer[lp.id] && draftState.byPlayer[lp.id].confirmed;
+                });
+                if (allDone) startGameFromDraft();
+                else {
+                  broadcastState();
+                  render();
+                }
+              }
+            } else if (data && data.type === 'TAKE_OVER' && appState.game) {
+              handleTakeOverOnHost(data.targetIdx, data.player);
             } else if (data && data.type === 'TOUR_SYNC') {
               tourState.active = Boolean(data.active);
               tourState.step = data.step || 0;
@@ -1363,6 +1395,13 @@
       var entry = draftState.byPlayer[appState.myId];
       if (!entry || entry.selectedIds.length !== 2) return;
       entry.confirmed = true;
+      if (appState.netStatus === 'client' && guestConn && guestConn.open) {
+        try {
+          guestConn.send({ type: 'DRAFT_CONFIRM', playerId: appState.myId, selectedIds: entry.selectedIds });
+        } catch (e) {}
+        render();
+        return;
+      }
       broadcastState();
       var allDone = appState.lobbyPlayers.every(function (lp) {
         return draftState.byPlayer[lp.id] && draftState.byPlayer[lp.id].confirmed;
@@ -1370,21 +1409,63 @@
       if (allDone) startGameFromDraft();
       else render();
     }
+    function handleTakeOverOnHost(targetIdx, newPlayer) {
+      var g = appState.game;
+      if (!g || !g.players[targetIdx] || !newPlayer) return;
+      var target = g.players[targetIdx];
+      if (target.isHuman && !target.isAFK) return;
+      var oldName = target.name;
+      target.id = newPlayer.id;
+      target.name = newPlayer.name;
+      target.isHuman = true;
+      target.isAFK = false;
+      appState.spectators = (appState.spectators || []).filter(function (s) { return s.id !== newPlayer.id; });
+      var lp = appState.lobbyPlayers.find(function (x) { return x.name === oldName && !x.isHuman; });
+      if (lp) { lp.id = newPlayer.id; lp.name = newPlayer.name; lp.isHuman = true; }
+      g.lastLog = '🔄 ' + newPlayer.name + ' đã thay thế ' + oldName + ' và tiếp tục chơi!';
+      showToast('🔄 ' + newPlayer.name + ' đã thay thế ' + oldName + '!', 'good');
+      broadcastState();
+      render();
+    }
 
-    function startGameFromDraft() {
-      if (!draftState) return;
-      clearAllTimers();
-      var isRookie = appState.gameMode === 'rookie';
-      var obj = OBJECTIVES.find(function (o) { return o.id === appState.objectiveId; }) || OBJECTIVES[0];
-      var crisis = CRISES[Math.floor(Math.random() * CRISES.length)];
-      var starterDeck = shuffle(STARTER_DECK_TEMPLATE.slice());
+    function requestTakeOver(targetIdx) {
+      if (!appState.game) return;
+      var meObj = { id: appState.myId, name: appState.playerName || 'Người xem' };
+      if (appState.netStatus === 'client' && guestConn && guestConn.open) {
+        try { guestConn.send({ type: 'TAKE_OVER', targetIdx: targetIdx, player: meObj }); } catch (e) {}
+      } else {
+        handleTakeOverOnHost(targetIdx, meObj);
+      }
+    }
 
-      // Gán ngẫu nhiên vai trò Kẻ Phản Bội (nếu chọn > 0)
-      var roleFlags = appState.lobbyPlayers.map(function () { return false; });
-      if (!isRookie && appState.betrayerCount > 0) {
-        var idxs = shuffle(appState.lobbyPlayers.map(function (_, i) { return i; }));
-        var maxB = Math.min(appState.betrayerCount, appState.lobbyPlayers.length);
-        for (var bi = 0; bi < maxB; bi++) roleFlags[idxs[bi]] = true;
+    function extractRoomCode(raw) {
+      if (!raw) return '';
+      var s = String(raw).trim();
+      var m = s.match(/[?&]room=([0-9A-Za-z]+)/i);
+      if (m) return m[1].toUpperCase();
+      return s.replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+    }
+
+    /* =========================================================================
+       7. GIAO DIỆN TRONG GAME (2 CỘT + ĐỒNG HỒ + HƯỚNG DẪN 10 BƯỚC)
+       ========================================================================= */
+    function renderGameScreen() {
+      var g = appState.game;
+      var viewP = g.players[appState.viewedPlayerIdx] || g.players[0];
+      var isTurnActive = (appState.viewedPlayerIdx === g.currentTurnIdx);
+      var myActable = isTurnActive && isMyTurn();
+      var isSpectator = !g.players.some(function (pl) { return pl.id === appState.myId; });
+      var replaceableHtml = '';
+      if (isSpectator) {
+        var rBtns = g.players.map(function (pl, idx) {
+          if (pl.isHuman && !pl.isAFK) return '';
+          return '<button type="button" onclick="requestTakeOver(' + idx + ')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">🔄 Thay thế ' + escapeHtml(pl.name) + (pl.isAFK ? ' (AFK)' : ' (Bot)') + '</button>';
+        }).join('');
+        replaceableHtml =
+          '<div class="mx-3 mt-2 px-3 py-2 rounded-xl bg-indigo-950/90 border border-indigo-400/60 flex flex-wrap items-center justify-between gap-2 text-xs">' +
+          '  <span class="font-bold text-indigo-200">👁️ Bạn đang ở Chế độ Xem trực tiếp' + (appState.spectators && appState.spectators.length ? ' (' + appState.spectators.length + ' người xem)' : '') + '</span>' +
+          '  <div class="flex flex-wrap gap-1.5">' + (rBtns || '<span class="text-slate-400 text-[11px]">Hiện chưa có Bot / AFK để thay thế.</span>') + '</div>' +
+          '</div>';
       }
 
       var players = appState.lobbyPlayers.map(function (lp, pIdx) {
@@ -1765,12 +1846,14 @@
         '      ' + timerBadgeHtml +
         '    </div>' +
         '    <div class="flex items-center gap-1.5">' +
+        '      <button type="button" onclick="copyShareLink()" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">🔗 Share</button>' +
         '      <button type="button" onclick="openTourMenuModal()" class="px-2.5 py-1 rounded-lg bg-amber-700 hover:bg-amber-600 border border-amber-400 text-white text-xs font-bold">🎓 Hướng dẫn</button>' +
         '      <button id="btn-exile-top" type="button" onclick="showExileModal()" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold' + tourCls('btn-exile-top') + '">⚖️ Trục xuất</button>' +
         '      <button type="button" onclick="showRulesModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-600 text-white text-xs font-bold">📖 Luật</button>' +
         '      <button type="button" onclick="confirmExitGame()" class="px-2.5 py-1 rounded-lg bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold">🚪 Thoát</button>' +
         '    </div>' +
         '  </header>' +
+        replaceableHtml +
         '  <main class="flex-1 p-3 grid grid-cols-1 lg:grid-cols-12 gap-3 max-w-[1600px] w-full mx-auto">' +
         '    <div class="lg:col-span-7 space-y-3">' +
         '      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">' +
@@ -1836,10 +1919,12 @@
       var nameEl = document.getElementById('homeNameInput');
       var codeEl = document.getElementById('homeCodeInput');
       appState.playerName = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : generateRandomName();
-      var code = (codeEl && codeEl.value.trim()) ? codeEl.value.trim().replace(/[^0-9A-Za-z]/g, '') : '';
+      var code = extractRoomCode((codeEl && codeEl.value) ? codeEl.value : appState.joinInput);
       if (!code) { showToast('Vui lòng nhập mã phòng!', 'bad'); return; }
-      appState.roomCode = code.toUpperCase();
-      initLobbyPlayers();
+      appState.roomCode = code;
+      appState.joinInput = code;
+      appState.hostId = '__pending__';
+      appState.lobbyPlayers = [{ id: appState.myId, name: appState.playerName, isHuman: true, ready: true }];
       appState.screen = 'lobby';
       initOnlineClient(appState.roomCode, { id: appState.myId, name: appState.playerName, isHuman: true, ready: true });
       render();
@@ -1868,7 +1953,7 @@
         '    <div class="space-y-2">' +
         '      <label class="block text-xs font-bold text-slate-300">Nhập mã phòng</label>' +
         '      <div class="flex gap-2">' +
-        '        <input id="homeCodeInput" type="text" value="' + escapeHtml(appState.joinInput) + '" placeholder="Ví dụ: 1234" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm outline-none focus:border-sky-400" />' +
+        '        <input id="homeCodeInput" type="text" value="' + escapeHtml(appState.joinInput) + '" oninput="appState.joinInput=this.value" onkeydown="if(event.key===\'Enter\')joinRoom()" placeholder="Ví dụ: 1234" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm outline-none focus:border-sky-400" />' +
         '        <button type="button" onclick="joinRoom()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-black">Vào phòng</button>' +
         '      </div>' +
         '    </div>' +
