@@ -130,21 +130,27 @@
     ];
 
     var TOUR_STEPS_10 = [
-      { id: 'hud-resources', title: 'Bước 1/10: Thanh Tài Nguyên & Đồng Hồ', desc: 'Theo dõi Vòng, Tinh thần (X/10), Lương (X/10), Đói (X/5), Rác (X/10), Giới hạn Trục xuất (X/2) và đồng hồ thời gian mỗi lượt.' },
-      { id: 'panel-objective', title: 'Bước 2/10: Mục Tiêu Chính & Vai Trò Mật', desc: 'Cả đội phải hoàn thành Mục tiêu chính để thắng. Bấm "Xem Vai trò" để kiểm tra phe Dân hay Kẻ Phản Bội.' },
-      { id: 'panel-crisis', title: 'Bước 3/10: Khủng Hoảng Vòng Này', desc: 'Mỗi vòng có 1 thẻ Khủng hoảng cần góp đủ số thẻ yêu cầu. Thất bại sẽ bị trừ Tinh thần và tràn Zombie.' },
-      { id: 'panel-colony', title: 'Bước 4/10: Trại Chính (Colony)', desc: 'Nơi phòng thủ cuối cùng với các cổng C1–C6 (Tập sự có C1–C2). Zombie xuất hiện xoay vòng qua các cổng.' },
-      { id: 'panel-locations', title: 'Bước 5/10: Các Khu Vực Ngoài', desc: 'Mỗi khu hiển thị Rào chắn 🚧, Tiếng ồn 🔊 X/4, số lá bài, hàng Zombie 🧟 và hàng Người 👤.' },
-      { id: 'panel-survivors', title: 'Bước 6/10: Nhân Vật & Chỉ Số', desc: 'Mỗi nhân vật có chỉ số Ảnh hưởng (AH), Công, Tìm, kỹ năng riêng và 3 ô vết thương (🩸 Vết thương / ❄️ Bỏng lạnh).' },
-      { id: 'panel-dice', title: 'Bước 7/10: Xúc Xắc Hành Động', desc: 'Đầu vòng mỗi người tung 3 viên D6. Chọn viên xúc xắc đủ điều kiện để Tấn công, Tìm kiếm, Lập rào hoặc Dọn rác.' },
-      { id: 'panel-actions', title: 'Bước 8/10: Bảng Hành Động', desc: 'Nút sáng màu là dùng được, xám là chưa đủ điều kiện. Di chuyển 1 lần/vòng, có thể dùng 1 Lương để +1 giá trị xúc xắc.' },
-      { id: 'panel-hand', title: 'Bước 9/10: Tay Bài Vật Phẩm', desc: 'Gồm Lương thực, Thuốc, Xăng, Công cụ, Vũ khí & Trang bị. Bấm Dùng để kích hoạt hoặc Góp vào Khủng hoảng.' },
-      { id: 'btn-exile-top', title: 'Bước 10/10: Trục Xuất & Kết Thúc', desc: 'Nếu nghi ngờ có Kẻ Phản Bội, bấm Trục xuất (tối đa 2 lần/ván) để cả đội bỏ phiếu Có/Không.' }
+      { id: 'hud-resources', title: 'Bước 1/10: Thanh Tài Nguyên & Đồng Hồ', desc: 'Ở trên cùng là các chỉ số sống còn của cả đội: Vòng còn lại, Tinh thần (về 0 là thua ngay!), Lương thực (nuôi người ở Trại mỗi cuối vòng), Đói (hết lương sẽ tăng Đói & trừ Tinh thần), Rác (10 rác sẽ tràn), và đồng hồ thời gian mỗi lượt.' },
+      { id: 'panel-objective', title: 'Bước 2/10: Mục Tiêu Chính & Vai Trò Mật', desc: 'Cả đội phải hoàn thành Mục tiêu chính (hoặc diệt đủ 6 Zombie ở chế độ Tập sự) trước khi hết vòng để thắng. Hãy để ý phe của bạn là Dân sống sót hay Kẻ Phản Bội.' },
+      { id: 'panel-crisis', title: 'Bước 3/10: Khủng Hoảng Vòng Này', desc: 'Mỗi vòng có 1 Khủng hoảng bắt buộc (ví dụ: cần Lương thực, Thuốc, Xăng hoặc Công cụ). Cả đội bấm "Góp" bài đúng loại để vượt qua; nếu thiếu sẽ bị trừ Tinh thần và tràn thêm Zombie.' },
+      { id: 'panel-colony', title: 'Bước 4/10: Trại Chính (Colony)', desc: 'Đây là căn cứ chính với các cổng C1–C6 (Tập sự có C1–C2). Zombie đứng ở ngoài cổng, còn nhân vật đứng ở "Trong Trại". Có thể đặt rào chắn 🚧 ở ô trống để chặn Zombie.' },
+      { id: 'panel-locations', title: 'Bước 5/10: Các Khu Vực Ngoài', desc: 'Nơi đi lục soát vật phẩm (Đồn Cảnh Sát, Tạp Hóa, Trường Học...). Mỗi khu có: số Rào chắn 🚧, Tiếng ồn 🔊 X/4, số lá bài còn lại, hàng Zombie 🧟 và hàng Người 👤.' },
+      { id: 'panel-survivors', title: 'Bước 6/10: Nhân Vật & Chỉ Số', desc: 'Mỗi nhân vật có: Ảnh hưởng (AH), mức xúc xắc tối thiểu để Tấn công (Công X+) và Tìm kiếm (Tìm X+), kỹ năng riêng ⭐ và các ô máu (🩸 Vết thương / ❄️ Bỏng lạnh). Đầy ô máu nhân vật sẽ chết!' },
+      { id: 'panel-dice', title: 'Bước 7/10: Xúc Xắc Hành Động (D6)', desc: 'Đầu mỗi vòng bạn được tung 3 viên xúc xắc. Ví dụ nhân vật ghi "Công 3+" thì phải còn ít nhất 1 viên số 3 trở lên mới bấm Tấn công được. Bấm "KẾT THÚC" khi đã hết lượt.' },
+      { id: 'panel-actions', title: 'Bước 8/10: Bảng Hành Động', desc: 'Nút sáng màu là dùng được ngay, nút xám là chưa đủ điều kiện. Gồm: Tấn công (tay không phải đổ XX Mạo hiểm D12), Tìm kiếm (có thể tìm tiếp +1 Tiếng ồn), Di chuyển (1 lần/vòng), Lập rào và Dọn rác (tại Trại).' },
+      { id: 'panel-hand', title: 'Bước 9/10: Tay Bài Vật Phẩm', desc: 'Các lá bài gồm: Lương thực (+Lương), Thuốc (chữa thương), Xăng (bấm Dùng để đi an toàn không đổ XX Mạo hiểm, bấm Thôi để hủy), Công cụ (dựng rào / dọn rác), Vũ khí (gắn vào nhân vật để đánh không đổ XX Mạo hiểm).' },
+      { id: 'btn-exile-top', title: 'Bước 10/10: Trục Xuất & Kết Thúc', desc: 'Nếu nghi ngờ ai là Kẻ Phản Bội phá đội, bấm nút Trục xuất (tối đa 2 lần/ván) để mọi người bỏ phiếu Có / Không.' }
     ];
 
     /* =========================================================================
        2. TRẠNG THÁI ỨNG DỤNG & TIỆN ÍCH
        ========================================================================= */
+    var RANDOM_PREFIXES = ['Sinh tồn', 'Lính gác', 'Thám hiểm', 'Y tá', 'Xạ thủ', 'Tài xế', 'Thợ máy'];
+    function generateRandomName() {
+      var p = RANDOM_PREFIXES[Math.floor(Math.random() * RANDOM_PREFIXES.length)];
+      return p + ' #' + Math.floor(100 + Math.random() * 899);
+    }
+
     function getOrCreateSessionUid() {
       try {
         var uid = sessionStorage.getItem('dow_session_uid');
@@ -224,10 +230,10 @@
     var appState = {
       screen: 'home', // home | lobby | draft | game
       myId: getOrCreateSessionUid(),
-      playerName: 'Khang',
+      playerName: generateRandomName(),
       roomCode: '',
       joinInput: '',
-      netStatus: 'offline', // offline | connecting | online
+      netStatus: 'offline', // offline | connecting | host | client
       gameMode: 'default', // default | rookie
       objectiveId: 'M01',
       betrayerCount: 0,
@@ -247,450 +253,136 @@
     var turnTimeLeft = 0;
     var turnTimerId = null;
 
-    function clearAllTimers() {
-      if (turnTimerId) { clearInterval(turnTimerId); turnTimerId = null; }
-      if (draftState && draftState.timerId) { clearInterval(draftState.timerId); draftState.timerId = null; }
-    }
-
-    function initLobbyPlayers() {
-      appState.lobbyPlayers = [
-        { id: appState.myId, name: appState.playerName || 'Khang', isHuman: true, ready: true }
-      ];
-    }
-
     /* =========================================================================
-       3. HƯỚNG DẪN 10 BƯỚC PHÁT SÁNG
+       2B. KẾT NỐI ONLINE P2P (PEERJS) & ĐỒNG BỘ PHÒNG
        ========================================================================= */
-    function startTour10() {
-      tourState.active = true;
-      tourState.step = 0;
-      render();
-      scrollToTourTarget();
+    var peerInstance = null;
+    var hostConns = [];
+    var guestConn = null;
+
+    function destroyPeer() {
+      hostConns.forEach(function (c) { try { c.close(); } catch (e) {} });
+      hostConns = [];
+      if (guestConn) { try { guestConn.close(); } catch (e) {} guestConn = null; }
+      if (peerInstance) { try { peerInstance.destroy(); } catch (e) {} peerInstance = null; }
+      appState.netStatus = 'offline';
     }
 
-    function nextTourStep(delta) {
-      if (!tourState.active) return;
-      tourState.step += delta;
-      if (tourState.step < 0) tourState.step = 0;
-      if (tourState.step >= TOUR_STEPS_10.length) {
-        tourState.active = false;
-        showToast('Đã hoàn thành Hướng dẫn 10 bước!', 'good');
+    function broadcastState() {
+      if (appState.netStatus !== 'host' || !hostConns.length) return;
+      var payload = {
+        type: 'SYNC',
+        screen: appState.screen,
+        gameMode: appState.gameMode,
+        objectiveId: appState.objectiveId,
+        betrayerCount: appState.betrayerCount,
+        turnTimerSetting: appState.turnTimerSetting,
+        lobbyPlayers: appState.lobbyPlayers,
+        draftByPlayer: draftState ? draftState.byPlayer : null,
+        game: appState.game
+      };
+      hostConns.forEach(function (c) {
+        if (c && c.open) {
+          try { c.send(payload); } catch (e) {}
+        }
+      });
+    }
+
+    function applyRemoteSync(msg) {
+      if (!msg || msg.type !== 'SYNC') return;
+      appState.screen = msg.screen;
+      appState.gameMode = msg.gameMode;
+      appState.objectiveId = msg.objectiveId;
+      appState.betrayerCount = msg.betrayerCount;
+      appState.turnTimerSetting = msg.turnTimerSetting;
+      appState.lobbyPlayers = msg.lobbyPlayers || [];
+      if (msg.draftByPlayer) {
+        if (!draftState) draftState = { byPlayer: msg.draftByPlayer, timeLeft: 60, timerId: null };
+        else draftState.byPlayer = msg.draftByPlayer;
+      }
+      if (msg.game) {
+        appState.game = msg.game;
+        appState.viewedPlayerIdx = appState.game.currentTurnIdx;
       }
       render();
-      scrollToTourTarget();
     }
 
-    function closeTour10() {
-      tourState.active = false;
-      render();
-    }
-
-    function scrollToTourTarget() {
-      if (!tourState.active) return;
-      var st = TOUR_STEPS_10[tourState.step];
-      if (!st) return;
-      var el = document.getElementById(st.id);
-      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    function tourCls(id) {
-      if (!tourState.active) return '';
-      var st = TOUR_STEPS_10[tourState.step];
-      return (st && st.id === id) ? ' tour-glow' : '';
-    }
-
-    function renderTourOverlay() {
-      if (!tourState.active) return '';
-      var st = TOUR_STEPS_10[tourState.step];
-      return (
-        '<div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-lg rounded-2xl border-2 border-amber-400 bg-slate-950/95 p-4 shadow-2xl">' +
-        '  <div class="flex items-start justify-between gap-2">' +
-        '    <div class="text-sm font-black text-amber-300">🎓 ' + escapeHtml(st.title) + '</div>' +
-        '    <button type="button" onclick="closeTour10()" class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold hover:text-white">✕</button>' +
-        '  </div>' +
-        '  <p class="mt-1.5 text-xs text-slate-200 leading-relaxed">' + escapeHtml(st.desc) + '</p>' +
-        '  <div class="mt-3 flex items-center justify-between gap-2">' +
-        '    <button type="button" onclick="nextTourStep(-1)" ' + (tourState.step === 0 ? 'disabled' : '') + ' class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-xs font-bold text-slate-200 disabled:opacity-40">← Trước</button>' +
-        '    <span class="text-[11px] font-bold text-amber-400">' + (tourState.step + 1) + ' / ' + TOUR_STEPS_10.length + '</span>' +
-        '    <button type="button" onclick="nextTourStep(1)" class="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black">' + (tourState.step === TOUR_STEPS_10.length - 1 ? 'Hoàn tất ✓' : 'Tiếp theo →') + '</button>' +
-        '  </div>' +
-        '</div>'
-      );
-    }
-
-    /* =========================================================================
-       4. MÀN HÌNH 1: TRANG CHỦ
-       ========================================================================= */
-    function createRoom() {
-      var nameEl = document.getElementById('homeNameInput');
-      appState.playerName = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : 'Khang';
-      appState.roomCode = String(Math.floor(1000 + Math.random() * 9000));
-      initLobbyPlayers();
-      appState.screen = 'lobby';
-      render();
-    }
-
-    function joinRoom() {
-      var nameEl = document.getElementById('homeNameInput');
-      var codeEl = document.getElementById('homeCodeInput');
-      appState.playerName = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : 'Khang';
-      var code = (codeEl && codeEl.value.trim()) ? codeEl.value.trim().replace(/[^0-9A-Za-z]/g, '') : '';
-      if (!code) { showToast('Vui lòng nhập mã phòng!', 'bad'); return; }
-      appState.roomCode = code.toUpperCase();
-      initLobbyPlayers();
-      appState.screen = 'lobby';
-      showToast('Đã vào sảnh phòng #' + appState.roomCode + ' (Chế độ Local/Bot)', 'info');
-      render();
-    }
-
-    function renderHomeScreen() {
-      return (
-        '<div class="min-h-screen flex items-center justify-center p-4">' +
-        '  <div class="glass w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4">' +
-        '    <div class="text-center">' +
-        '      <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white">DEAD OF WINTER</h1>' +
-        '      <p class="text-xs font-extrabold tracking-widest text-sky-400 mt-1">KHÔNG NGÃ RẼ • RỦI RO 9/3</p>' +
-        '      <div class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-300">• Local / Bot Mode</div>' +
-        '    </div>' +
-        '    <div>' +
-        '      <label class="block text-xs font-bold text-slate-300 mb-1.5">Tên người chơi</label>' +
-        '      <input id="homeNameInput" type="text" maxlength="18" value="' + escapeHtml(appState.playerName) + '" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm font-bold outline-none focus:border-sky-400" />' +
-        '    </div>' +
-        '    <div>' +
-        '      <label class="block text-xs font-bold text-slate-300 mb-1.5">Nhập mã phòng</label>' +
-        '      <div class="flex gap-2">' +
-        '        <input id="homeCodeInput" type="text" maxlength="8" placeholder="Ví dụ: #1234" value="' + escapeHtml(appState.joinInput) + '" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm outline-none focus:border-sky-400" />' +
-        '        <button type="button" onclick="joinRoom()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-sm font-bold">Vào phòng</button>' +
-        '      </div>' +
-        '    </div>' +
-        '    <button type="button" onclick="createRoom()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 text-white text-sm font-black uppercase tracking-wide shadow-lg">TẠO PHÒNG MỚI →</button>' +
-        '  </div>' +
-        '</div>'
-      );
-    }
-
-    /* =========================================================================
-       5. MÀN HÌNH 2: SẢNH CHỜ (LOBBY)
-       ========================================================================= */
-    function addBot() {
-      if (appState.lobbyPlayers.length >= 7) { showToast('Tối đa 7 người chơi!', 'bad'); return; }
-      var names = ['Minh', 'Quân', 'Vy', 'Nam', 'Linh', 'Bảo'];
-      var bIdx = appState.lobbyPlayers.filter(function (p) { return !p.isHuman; }).length;
-      appState.lobbyPlayers.push({
-        id: 'bot_' + Date.now() + '_' + bIdx,
-        name: 'Bot ' + (names[bIdx] || (bIdx + 1)),
-        isHuman: false,
-        ready: true
-      });
-      render();
-    }
-
-    function removeBot(id) {
-      appState.lobbyPlayers = appState.lobbyPlayers.filter(function (p) { return p.id !== id; });
-      render();
-    }
-
-    function copyShareLink() {
-      var url = window.location.origin + window.location.pathname + '?room=' + appState.roomCode;
-      var ta = document.createElement('textarea');
-      ta.value = url;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
+    function initOnlineHost(roomCode) {
+      destroyPeer();
+      if (typeof Peer === 'undefined') {
+        appState.netStatus = 'offline';
+        showToast('Chế độ Local/Bot (không tải được PeerJS)', 'info');
+        render();
+        return;
+      }
+      appState.netStatus = 'connecting';
+      var peerId = 'dow-room-' + roomCode.toUpperCase();
       try {
-        document.execCommand('copy');
-        showToast('Đã sao chép link mời phòng #' + appState.roomCode, 'good');
-      } catch (e) {
-        showToast('Mã phòng: #' + appState.roomCode, 'info');
-      }
-      document.body.removeChild(ta);
-    }
-
-    function renderLobbyScreen() {
-      var modeBtn = function (m, label, sub) {
-        var active = appState.gameMode === m;
-        return (
-          '<button type="button" onclick="appState.gameMode=\'' + m + '\';render()" class="flex-1 p-2.5 rounded-xl border text-left transition ' +
-          (active ? 'bg-sky-950/70 border-sky-400 text-white' : 'bg-slate-950 border-slate-700 text-slate-400 hover:border-slate-500') + '">' +
-          '  <div class="text-xs font-black">' + label + '</div>' +
-          '  <div class="text-[10px] opacity-80">' + sub + '</div>' +
-          '</button>'
-        );
-      };
-      var timerBtn = function (sec, label) {
-        var active = appState.turnTimerSetting === sec;
-        return (
-          '<button type="button" onclick="appState.turnTimerSetting=' + sec + ';render()" class="flex-1 py-2 rounded-xl border text-xs font-bold ' +
-          (active ? 'bg-amber-500 text-slate-950 border-amber-300' : 'bg-slate-950 border-slate-700 text-slate-300') + '">' + label + '</button>'
-        );
-      };
-      var betrayerBtn = function (n) {
-        var active = appState.betrayerCount === n;
-        return (
-          '<button type="button" onclick="appState.betrayerCount=' + n + ';render()" class="flex-1 py-2 rounded-xl border text-xs font-bold ' +
-          (active ? 'bg-rose-600 text-white border-rose-400' : 'bg-slate-950 border-slate-700 text-slate-300') + '">' + n + ' Phản bội</button>'
-        );
-      };
-      var objOptions = OBJECTIVES.map(function (o) {
-        return '<option value="' + o.id + '" ' + (appState.objectiveId === o.id ? 'selected' : '') + '>' + o.id + ' — ' + o.name + ' (' + o.diff + ')</option>';
-      }).join('') + '<option value="RANDOM" ' + (appState.objectiveId === 'RANDOM' ? 'selected' : '') + '>🎲 Ngẫu nhiên</option>';
-
-      var playersHtml = appState.lobbyPlayers.map(function (p, idx) {
-        return (
-          '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/90 border border-slate-700">' +
-          '  <div class="flex items-center gap-2 text-sm font-bold">' +
-          '    <span class="w-6 h-6 rounded-lg bg-slate-800 text-amber-300 text-xs flex items-center justify-center">' + (idx + 1) + '</span>' +
-          '    <span>' + (p.isHuman ? '👤 ' : '🤖 ') + escapeHtml(p.name) + '</span>' +
-          '  </div>' +
-          (!p.isHuman ? '<button type="button" onclick="removeBot(\'' + p.id + '\')" class="text-xs px-2 py-1 rounded-lg bg-rose-950 text-rose-300 border border-rose-500/40 font-bold">Xóa</button>' : '<span class="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-bold">Chủ phòng</span>') +
-          '</div>'
-        );
-      }).join('');
-
-      return (
-        '<div class="min-h-screen p-4 flex items-center justify-center">' +
-        '  <div class="glass w-full max-w-4xl rounded-3xl p-5 shadow-2xl grid grid-cols-1 md:grid-cols-2 gap-5">' +
-        '    <div class="space-y-4">' +
-        '      <div class="flex items-center justify-between gap-2">' +
-        '        <div>' +
-        '          <div class="text-[11px] font-bold text-amber-400 uppercase tracking-wider">Sảnh Chờ</div>' +
-        '          <div class="text-2xl font-black font-mono text-white">#' + escapeHtml(appState.roomCode) + '</div>' +
-        '        </div>' +
-        '        <div class="flex gap-2">' +
-        '          <button type="button" onclick="copyShareLink()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">🔗 Share Link</button>' +
-        '          <button type="button" onclick="appState.screen=\'home\';render()" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-slate-200 text-xs font-bold">← Thoát</button>' +
-        '        </div>' +
-        '      </div>' +
-        '      <div class="space-y-2">' +
-        '        <div class="flex items-center justify-between">' +
-        '          <span class="text-xs font-bold text-slate-300">Người chơi (' + appState.lobbyPlayers.length + '/7)</span>' +
-        '          <button type="button" onclick="addBot()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">+ Thêm Bot</button>' +
-        '        </div>' +
-        '        <div class="space-y-2 max-h-60 overflow-y-auto">' + playersHtml + '</div>' +
-        '      </div>' +
-        '    </div>' +
-        '    <div class="space-y-4">' +
-        '      <button type="button" onclick="startDraftPhase()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-sm font-black uppercase tracking-wide shadow-lg">▶ Bắt Đầu Game</button>' +
-        '      <div>' +
-        '        <div class="text-xs font-bold text-slate-300 mb-1.5">Chế độ chơi</div>' +
-        '        <div class="flex gap-2">' + modeBtn('default', '⚔️ Tiêu chuẩn', '6 cổng • 6 khu • 10 kịch bản') + modeBtn('rookie', '🎯 Tập sự', '2 cổng • 2 khu • Diệt 6 Zombie') + '</div>' +
-        '      </div>' +
-        (appState.gameMode === 'default'
-          ? '<div><div class="text-xs font-bold text-slate-300 mb-1.5">Kịch bản Mục tiêu chính</div>' +
-            '<select onchange="appState.objectiveId=this.value" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold">' + objOptions + '</select></div>' +
-            '<div><div class="text-xs font-bold text-slate-300 mb-1.5">Chế độ Kẻ Phản Bội ẩn vai trò</div><div class="flex gap-2">' + betrayerBtn(0) + betrayerBtn(1) + betrayerBtn(2) + '</div></div>'
-          : '<div class="p-3 rounded-xl bg-amber-950/40 border border-amber-500/40 text-xs text-amber-200 font-semibold">🎯 Tập sự: Chỉ 2 cổng Trại (C1, C2), 2 khu ngoài (Đồn Cảnh Sát, Tạp Hóa). Diệt đủ 6 Zombie thắng ngay!</div>') +
-        '      <div>' +
-        '        <div class="text-xs font-bold text-slate-300 mb-1.5">Thời gian mỗi lượt</div>' +
-        '        <div class="flex gap-2">' + timerBtn(60, '1 Phút') + timerBtn(120, '2 Phút') + timerBtn(0, 'Vô hạn') + '</div>' +
-        '      </div>' +
-        '    </div>' +
-        '  </div>' +
-        '</div>'
-      );
-    }
-
-    /* =========================================================================
-       6. MÀN HÌNH 3: CHỌN 2/4 NHÂN VẬT (DRAFT 60s)
-       ========================================================================= */
-    function startDraftPhase() {
-      clearAllTimers();
-      var pool = shuffle(SURVIVOR_POOL);
-      var byPlayer = {};
-      appState.lobbyPlayers.forEach(function (lp) {
-        if (pool.length < 4) pool = pool.concat(shuffle(SURVIVOR_POOL));
-        var opts = pool.splice(0, 4);
-        if (!lp.isHuman) {
-          byPlayer[lp.id] = { options: opts, selectedIds: [opts[0].id, opts[1].id], confirmed: true };
-        } else {
-          byPlayer[lp.id] = { options: opts, selectedIds: [], confirmed: false };
-        }
-      });
-      draftState = { byPlayer: byPlayer, timeLeft: 60, timerId: null };
-      appState.screen = 'draft';
-      draftState.timerId = setInterval(function () {
-        if (!draftState || appState.screen !== 'draft') { clearAllTimers(); return; }
-        draftState.timeLeft--;
-        var el = document.getElementById('draftTimerBadge');
-        if (el) el.textContent = '⏱ ' + formatTimer(draftState.timeLeft);
-        if (draftState.timeLeft <= 0) {
-          Object.keys(draftState.byPlayer).forEach(function (pid) {
-            var d = draftState.byPlayer[pid];
-            while (d.selectedIds.length < 2) d.selectedIds.push(d.options[d.selectedIds.length].id);
-            d.confirmed = true;
+        peerInstance = new Peer(peerId, { debug: 0 });
+        peerInstance.on('open', function () {
+          appState.netStatus = 'host';
+          showToast('🟢 Online Host phòng #' + roomCode + ' đã sẵn sàng!', 'good');
+          render();
+        });
+        peerInstance.on('connection', function (conn) {
+          hostConns.push(conn);
+          conn.on('data', function (data) {
+            if (data && data.type === 'JOIN') {
+              var exists = appState.lobbyPlayers.some(function (p) { return p.id === data.player.id; });
+              if (!exists && appState.lobbyPlayers.length < 7) {
+                appState.lobbyPlayers.push(data.player);
+                showToast('👤 ' + data.player.name + ' đã vào phòng!', 'good');
+                broadcastState();
+                render();
+              }
+            }
           });
-          startActualGame();
-        }
-      }, 1000);
-      render();
-    }
-
-    function toggleDraftSurvivor(id) {
-      if (!draftState) return;
-      var myDraft = draftState.byPlayer[appState.myId];
-      if (!myDraft) return;
-      var idx = myDraft.selectedIds.indexOf(id);
-      if (idx >= 0) myDraft.selectedIds.splice(idx, 1);
-      else if (myDraft.selectedIds.length < 2) myDraft.selectedIds.push(id);
-      render();
-    }
-
-    function confirmDraftAndPlay() {
-      if (!draftState) return;
-      var myDraft = draftState.byPlayer[appState.myId];
-      if (!myDraft || myDraft.selectedIds.length < 2) { showToast('Hãy chọn đủ 2 nhân vật!', 'bad'); return; }
-      myDraft.confirmed = true;
-      startActualGame();
-    }
-
-    function renderDraftScreen() {
-      var myDraft = draftState.byPlayer[appState.myId];
-      var badges = appState.lobbyPlayers.map(function (lp) {
-        var d = draftState.byPlayer[lp.id];
-        var ok = d && d.confirmed;
-        return '<span class="px-2.5 py-1 rounded-full text-xs font-bold border ' +
-          (ok ? 'bg-emerald-950 border-emerald-400 text-emerald-300' : 'bg-slate-900 border-slate-600 text-slate-300') + '">' +
-          (ok ? '✓ ' : '⏳ ') + escapeHtml(lp.name) + (ok ? ' (Đã chọn)' : ' (Đang chọn...)') + '</span>';
-      }).join('');
-
-      var cards = myDraft.options.map(function (s) {
-        var sel = myDraft.selectedIds.indexOf(s.id) >= 0;
-        return (
-          '<div onclick="toggleDraftSurvivor(\'' + s.id + '\')" class="cursor-pointer p-4 rounded-2xl border transition ' +
-          (sel ? 'bg-sky-950/60 border-sky-400 turn-glow' : 'bg-slate-900/90 border-slate-700 hover:border-slate-500') + '">' +
-          '  <div class="flex items-start justify-between gap-2">' +
-          '    <div><div class="text-base font-black text-white">' + escapeHtml(s.name) + '</div><div class="text-xs text-slate-400">' + escapeHtml(s.role) + '</div></div>' +
-          '    <span class="px-2.5 py-1 rounded-lg text-xs font-bold ' + (sel ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-300') + '">' + (sel ? '✓ Đã chọn' : 'Chọn') + '</span>' +
-          '  </div>' +
-          '  <div class="mt-3 flex gap-2 text-xs font-bold">' +
-          '    <span class="px-2 py-0.5 rounded bg-amber-950 border border-amber-500/40 text-amber-300">AH ' + s.influence + '</span>' +
-          '    <span class="px-2 py-0.5 rounded bg-rose-950 border border-rose-500/40 text-rose-300">Công ' + s.atk + '+</span>' +
-          '    <span class="px-2 py-0.5 rounded bg-sky-950 border border-sky-500/40 text-sky-300">Tìm ' + s.search + '+</span>' +
-          '  </div>' +
-          '  <p class="mt-2.5 text-xs text-amber-200">⭐ ' + escapeHtml(s.skill) + '</p>' +
-          '</div>'
-        );
-      }).join('');
-
-      return (
-        '<div class="min-h-screen p-4 flex flex-col items-center justify-center gap-4 max-w-4xl mx-auto">' +
-        '  <div id="draftTimerBadge" class="px-4 py-1.5 rounded-full bg-amber-950 border border-amber-400 text-amber-300 font-mono text-sm font-black">⏱ ' + formatTimer(draftState.timeLeft) + '</div>' +
-        '  <h2 class="text-2xl sm:text-3xl font-black text-white text-center">CHỌN ' + myDraft.selectedIds.length + ' / 2 NHÂN VẬT KHỞI ĐẦU</h2>' +
-        '  <div class="flex flex-wrap justify-center gap-2">' + badges + '</div>' +
-        '  <div class="grid grid-cols-1 md:grid-cols-2 gap-3 w-full">' + cards + '</div>' +
-        '  <button type="button" onclick="confirmDraftAndPlay()" ' + (myDraft.selectedIds.length < 2 ? 'disabled' : '') + ' class="px-8 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-slate-950 font-black text-sm uppercase">VÀO VÁN ĐẤU (' + myDraft.selectedIds.length + '/2)</button>' +
-        '</div>'
-      );
-    }
-
-    /* =========================================================================
-       7. KHỞI TẠO VÁN CHƠI & ĐỒNG HỒ LƯỢT
-       ========================================================================= */
-    function startTurnTimer() {
-      if (turnTimerId) { clearInterval(turnTimerId); turnTimerId = null; }
-      if (!appState.turnTimerSetting || appState.turnTimerSetting <= 0) return;
-      turnTimeLeft = appState.turnTimerSetting;
-      turnTimerId = setInterval(function () {
-        if (!appState.game || appState.screen !== 'game') { clearInterval(turnTimerId); turnTimerId = null; return; }
-        turnTimeLeft--;
-        var badge = document.getElementById('turnTimerBadge');
-        if (badge) badge.textContent = '⏱ ' + formatTimer(turnTimeLeft);
-        if (turnTimeLeft <= 0) {
-          showToast('Hết giờ lượt! Tự động chuyển lượt.', 'info');
-          endPlayerTurn();
-        }
-      }, 1000);
-    }
-
-    function rollD6() { return 1 + Math.floor(Math.random() * 6); }
-
-    function makeSurvivorInstance(s) {
-      return {
-        uid: 'sv_' + s.id + '_' + Math.random().toString(36).slice(2, 6),
-        name: s.name, role: s.role, influence: s.influence, atk: s.atk, search: s.search, skill: s.skill,
-        locId: 'colony', wounds: [], maxWounds: (s.id === 's9' ? 4 : 3), movedThisRound: false, weapon: null, gear: null
-      };
-    }
-
-    function startActualGame() {
-      clearAllTimers();
-      var isRookie = appState.gameMode === 'rookie';
-      var obj = isRookie
-        ? { id: 'TS', name: 'Tập sự: Diệt 6 Zombie', diff: 'Tập sự', rounds: 6, desc: 'Chỉ có 2 cổng Trại và 2 khu ngoài. Tiêu diệt đủ 6 Zombie để thắng ngay!' }
-        : (appState.objectiveId === 'RANDOM'
-          ? OBJECTIVES[Math.floor(Math.random() * OBJECTIVES.length)]
-          : (OBJECTIVES.find(function (o) { return o.id === appState.objectiveId; }) || OBJECTIVES[0]));
-
-      var gateCount = isRookie ? 2 : 6;
-      var gates = [];
-      for (var i = 1; i <= gateCount; i++) {
-        gates.push({ id: i, zombies: i <= 2 ? 1 : 0, maxZ: 3, barricades: i === 1 ? 1 : 0 });
+          conn.on('close', function () {
+            hostConns = hostConns.filter(function (c) { return c !== conn; });
+          });
+        });
+        peerInstance.on('error', function () {
+          appState.netStatus = 'offline';
+          render();
+        });
+      } catch (e) {
+        appState.netStatus = 'offline';
       }
-      var locs = (isRookie ? ALL_OUTSIDE_LOCATIONS.slice(0, 2) : ALL_OUTSIDE_LOCATIONS).map(function (l) {
-        return {
-          id: l.id, name: l.name, maxZ: l.maxZ, maxS: l.maxS,
-          zombies: 1, barricades: 0, noise: 0, maxNoise: 4,
-          deck: shuffle(OUTSIDE_DECK_TEMPLATE.concat(OUTSIDE_DECK_TEMPLATE)).map(makeCard)
-        };
-      });
-
-      var players = appState.lobbyPlayers.map(function (lp) {
-        var d = draftState.byPlayer[lp.id];
-        var chosen = d.options.filter(function (o) { return d.selectedIds.indexOf(o.id) >= 0; });
-        var svs = chosen.map(makeSurvivorInstance);
-        var starterHand = shuffle(STARTER_DECK_TEMPLATE).slice(0, 5).map(makeCard);
-        return {
-          id: lp.id, name: lp.name, isHuman: lp.isHuman, role: 'Dân sống sót',
-          survivors: svs, activeSurvivorUid: svs[0].uid,
-          hand: starterHand, dice: [rollD6(), rollD6(), rollD6()]
-        };
-      });
-
-      appState.game = {
-        roundsLeft: obj.rounds, morale: 6, food: 4, starvation: 0, waste: 0, exileCount: 0, zombiesKilled: 0,
-        objective: obj, crisis: CRISES[Math.floor(Math.random() * CRISES.length)], crisisContrib: [],
-        colonyGates: gates, outsideLocs: locs, players: players,
-        currentTurnIdx: 0, lastLog: 'Bắt đầu ván đấu! Chúc bạn sống sót qua mùa đông.'
-      };
-      appState.viewedPlayerIdx = 0;
-      appState.moveMode = false;
-      appState.fuelMoveCardIdx = -1;
-      appState.attractMode = false;
-      appState.boostMode = false;
-      appState.screen = 'game';
-      startTurnTimer();
-      render();
     }
 
-    /* =========================================================================
-       8. HÀNH ĐỘNG TRONG GAME (KHÓA QUYỀN THEO MY_ID)
-       ========================================================================= */
-    function isMyTurn() {
-      var g = appState.game;
-      if (!g) return false;
-      var cur = g.players[g.currentTurnIdx];
-      return cur && cur.id === appState.myId && cur.isHuman;
-    }
-
-    function getActiveSurvivor(p) {
-      if (!p || !p.survivors.length) return null;
-      return p.survivors.find(function (s) { return s.uid === p.activeSurvivorUid; }) || p.survivors[0];
-    }
-
-    function rollExposureDie(sv, reason) {
-      var r = Math.floor(Math.random() * 12);
-      var res = 'An toàn', cls = 'text-emerald-300', icon = '✅';
-      if (r === 9) { res = 'Vết thương'; cls = 'text-rose-400'; icon = '🩸'; sv.wounds.push('wound'); }
-      else if (r === 10) { res = 'Bỏng lạnh'; cls = 'text-sky-300'; icon = '❄️'; sv.wounds.push('frost'); }
-      else if (r === 11) { res = 'BỊ CẮN (CHẾT)'; cls = 'text-red-500'; icon = '☠️'; sv.wounds = ['wound', 'wound', 'wound']; }
-      openModal('🎲 Xúc Xắc Mạo Hiểm (D12)', '<div class="text-center py-4 space-y-2"><div class="text-5xl">' + icon + '</div><div class="text-lg font-black ' + cls + '">' + res + '</div><div class="text-xs text-slate-300">' + escapeHtml(sv.name) + ' (' + escapeHtml(reason) + ')</div></div>');
-      if (sv.wounds.length >= sv.maxWounds) {
-        var g = appState.game;
-        var owner = g.players[g.currentTurnIdx];
-        owner.survivors = owner.survivors.filter(function (x) { return x.uid !== sv.uid; });
-        g.morale = Math.max(0, g.morale - 1);
-        g.lastLog = '☠️ ' + sv.name + ' đã hy sinh! (-1 Tinh thần)';
+    function initOnlineClient(roomCode, playerObj) {
+      destroyPeer();
+      if (typeof Peer === 'undefined') {
+        showToast('Không tải được PeerJS — đang vào chế độ Local/Bot', 'info');
+        return;
+      }
+      appState.netStatus = 'connecting';
+      try {
+        peerInstance = new Peer(undefined, { debug: 0 });
+        peerInstance.on('open', function () {
+          var hostId = 'dow-room-' + roomCode.toUpperCase();
+          guestConn = peerInstance.connect(hostId, { reliable: true });
+          guestConn.on('open', function () {
+            appState.netStatus = 'client';
+            guestConn.send({ type: 'JOIN', player: playerObj });
+            showToast('🟢 Đã kết nối phòng #' + roomCode + '!', 'good');
+            render();
+          });
+          guestConn.on('data', function (data) {
+            applyRemoteSync(data);
+          });
+          guestConn.on('error', function () {
+            appState.netStatus = 'offline';
+            showToast('Không tìm thấy phòng Online #' + roomCode + ' (dùng Local/Bot)', 'bad');
+            render();
+          });
+        });
+        peerInstance.on('error', function () {
+          appState.netStatus = 'offline';
+          render();
+        });
+      } catch (e) {
+        appState.netStatus = 'offline';
       }
     }
 
@@ -907,6 +599,399 @@
     }
 
     /* =========================================================================
+       8B. CÁC HÀM PHỤC VỤ LOBBY, DRAFT, TURN, EXPOSURE & HƯỚNG DẪN 10 BƯỚC
+       ========================================================================= */
+    function initLobbyPlayers() {
+      appState.lobbyPlayers = [
+        { id: appState.myId, name: appState.playerName || 'Khang', isHuman: true, ready: true }
+      ];
+    }
+
+    function addBotToLobby() {
+      if (appState.lobbyPlayers.length >= 7) { showToast('Tối đa 7 người chơi!', 'bad'); return; }
+      var botNum = appState.lobbyPlayers.filter(function (p) { return !p.isHuman; }).length + 1;
+      appState.lobbyPlayers.push({ id: 'bot_' + Date.now() + '_' + botNum, name: 'Bot #' + botNum, isHuman: false, ready: true });
+      broadcastState();
+      render();
+    }
+
+    function removeLobbyPlayer(id) {
+      appState.lobbyPlayers = appState.lobbyPlayers.filter(function (p) { return p.id !== id; });
+      broadcastState();
+      render();
+    }
+
+    function copyShareLink() {
+      var url = window.location.origin + window.location.pathname + '?room=' + appState.roomCode;
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('🔗 Đã sao chép link mời phòng #' + appState.roomCode + '!', 'good');
+      } catch (e) {
+        showToast('Mã phòng: #' + appState.roomCode, 'info');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderLobbyScreen() {
+      var playersHtml = appState.lobbyPlayers.map(function (pl, idx) {
+        var isMe = pl.id === appState.myId;
+        return (
+          '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/90 border ' + (isMe ? 'border-sky-400' : 'border-slate-700') + '">' +
+          '  <div class="flex items-center gap-2 text-xs font-bold">' +
+          '    <span class="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center text-sky-300">' + (idx + 1) + '</span>' +
+          '    <span class="text-white">' + (pl.isHuman ? '👤 ' : '🤖 ') + escapeHtml(pl.name) + (isMe ? ' <span class="text-sky-400">(Bạn)</span>' : '') + '</span>' +
+          '  </div>' +
+          (!isMe ? '<button type="button" onclick="removeLobbyPlayer(\'' + pl.id + '\')" class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 text-[10px] font-bold">Xóa</button>' : '<span class="text-[10px] font-bold text-emerald-400">Chủ phòng</span>') +
+          '</div>'
+        );
+      }).join('');
+
+      var modeBtn = function (m, label, sub) {
+        var active = appState.gameMode === m;
+        return '<button type="button" onclick="appState.gameMode=\'' + m + '\';broadcastState();render()" class="flex-1 p-2.5 rounded-xl border text-left transition ' + (active ? 'bg-sky-950 border-sky-400 text-white' : 'bg-slate-950 border-slate-700 text-slate-400') + '"><div class="text-xs font-black">' + label + '</div><div class="text-[10px] mt-0.5">' + sub + '</div></button>';
+      };
+
+      var timerBtn = function (sec, label) {
+        var active = appState.turnTimerSetting === sec;
+        return '<button type="button" onclick="appState.turnTimerSetting=' + sec + ';broadcastState();render()" class="flex-1 py-1.5 rounded-lg border text-xs font-bold ' + (active ? 'bg-amber-600 border-amber-400 text-white' : 'bg-slate-950 border-slate-700 text-slate-400') + '">' + label + '</button>';
+      };
+
+      var betrayerBtn = function (cnt) {
+        var active = appState.betrayerCount === cnt;
+        return '<button type="button" onclick="appState.betrayerCount=' + cnt + ';broadcastState();render()" class="flex-1 py-1.5 rounded-lg border text-xs font-bold ' + (active ? 'bg-rose-600 border-rose-400 text-white' : 'bg-slate-950 border-slate-700 text-slate-400') + '">' + cnt + ' Phản bội</button>';
+      };
+
+      var objOptions = OBJECTIVES.map(function (o) {
+        return '<option value="' + o.id + '" ' + (appState.objectiveId === o.id ? 'selected' : '') + '>' + o.id + ' (' + o.diff + ') — ' + escapeHtml(o.name) + '</option>';
+      }).join('');
+
+      return (
+        '<div class="min-h-screen flex items-center justify-center p-4">' +
+        '  <div class="glass w-full max-w-3xl rounded-3xl p-5 shadow-2xl space-y-4">' +
+        '    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-700">' +
+        '      <div><div class="text-[10px] font-black uppercase text-sky-400">Sảnh chờ trực tuyến</div><div class="text-xl font-black text-white">PHÒNG #' + escapeHtml(appState.roomCode) + '</div></div>' +
+        '      <div class="flex gap-2">' +
+        '        <button type="button" onclick="copyShareLink()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">🔗 Share Link</button>' +
+        '        <button type="button" onclick="destroyPeer();appState.screen=\'home\';render()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">← Thoát</button>' +
+        '      </div>' +
+        '    </div>' +
+        '    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+        '      <div class="space-y-2">' +
+        '        <div class="flex items-center justify-between"><span class="text-xs font-black text-slate-300">Người chơi (' + appState.lobbyPlayers.length + '/7)</span><button type="button" onclick="addBotToLobby()" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">+ Thêm Bot</button></div>' +
+        '        <div class="space-y-1.5">' + playersHtml + '</div>' +
+        '      </div>' +
+        '      <div class="space-y-3">' +
+        '        <button type="button" onclick="startDraftPhase()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black text-sm shadow-lg">BẮT ĐẦU GAME →</button>' +
+        '        <div class="space-y-1.5"><div class="text-[11px] font-bold text-slate-300">Chế độ chơi</div><div class="flex gap-2">' + modeBtn('default', '⚔️ Tiêu chuẩn', '6 cổng • 6 khu • 10 kịch bản') + modeBtn('rookie', '🎯 Tập sự', '2 cổng • 2 khu • Diệt 6 Zombie') + '</div></div>' +
+        (appState.gameMode === 'default'
+          ? '<div class="space-y-1.5"><div class="text-[11px] font-bold text-slate-300">Kịch bản Mục tiêu chính</div><select onchange="appState.objectiveId=this.value;broadcastState()" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs">' + objOptions + '</select></div>' +
+            '<div class="space-y-1.5"><div class="text-[11px] font-bold text-slate-300">Số Kẻ Phản Bội ẩn vai trò</div><div class="flex gap-1.5">' + betrayerBtn(0) + betrayerBtn(1) + betrayerBtn(2) + '</div></div>'
+          : '<div class="p-2.5 rounded-xl bg-lime-950/50 border border-lime-500/40 text-[11px] text-lime-200">🎯 <b>Tập sự:</b> Chỉ 2 cổng Trại (C1, C2), 2 khu ngoài (Đồn Cảnh Sát, Tạp Hóa). Diệt đủ 6 Zombie thắng ngay!</div>') +
+        '        <div class="space-y-1.5"><div class="text-[11px] font-bold text-slate-300">Thời gian mỗi lượt</div><div class="flex gap-1.5">' + timerBtn(60, '1 Phút') + timerBtn(120, '2 Phút') + timerBtn(0, 'Vô hạn') + '</div></div>' +
+        '      </div>' +
+        '    </div>' +
+        '  </div>' +
+        '</div>'
+      );
+    }
+
+    function clearAllTimers() {
+      if (draftState && draftState.timerId) { clearInterval(draftState.timerId); draftState.timerId = null; }
+      if (turnTimerId) { clearInterval(turnTimerId); turnTimerId = null; }
+    }
+
+    function rollD6() {
+      return Math.floor(Math.random() * 6) + 1;
+    }
+
+    function isMyTurn() {
+      var g = appState.game;
+      if (!g) return false;
+      var cur = g.players[g.currentTurnIdx];
+      return Boolean(cur && cur.id === appState.myId);
+    }
+
+    function getActiveSurvivor(player) {
+      if (!player || !player.survivors.length) return null;
+      return player.survivors.find(function (s) { return s.uid === player.activeSurvivorUid; }) || player.survivors[0];
+    }
+
+    function startTurnTimer() {
+      if (turnTimerId) { clearInterval(turnTimerId); turnTimerId = null; }
+      if (!appState.turnTimerSetting || appState.turnTimerSetting <= 0) {
+        turnTimeLeft = 0;
+        return;
+      }
+      turnTimeLeft = appState.turnTimerSetting;
+      turnTimerId = setInterval(function () {
+        if (appState.screen !== 'game' || !appState.game) { clearInterval(turnTimerId); turnTimerId = null; return; }
+        turnTimeLeft--;
+        var el = document.getElementById('turnTimerBadge');
+        if (el) el.textContent = '⏱ ' + formatTimer(turnTimeLeft);
+        if (turnTimeLeft <= 0) {
+          endPlayerTurn();
+        }
+      }, 1000);
+    }
+
+    function rollExposureDie(sv, reason) {
+      var r = Math.floor(Math.random() * 12) + 1;
+      var label = 'An toàn (Không bị sao)';
+      var cls = 'text-emerald-300';
+      if (r === 10) {
+        sv.wounds.push('wound');
+        label = '🩸 Vết thương (+1 Máu mất)';
+        cls = 'text-rose-400';
+      } else if (r === 11) {
+        sv.wounds.push('frost');
+        label = '❄️ Bỏng lạnh (+1 Máu mất)';
+        cls = 'text-sky-300';
+      } else if (r === 12) {
+        sv.wounds.push('wound', 'wound', 'wound', 'wound');
+        label = '☠️ BỊ CẮN! Chết ngay lập tức!';
+        cls = 'text-rose-500 font-black';
+      }
+      openModal('🎲 Xúc Xắc Mạo Hiểm (D12) — ' + escapeHtml(reason),
+        '<div class="text-center py-3 space-y-2">' +
+        '  <div class="text-xs text-slate-400">Nhân vật: <b class="text-white">' + escapeHtml(sv.name) + '</b></div>' +
+        '  <div class="text-4xl font-black text-amber-300">' + r + ' / 12</div>' +
+        '  <div class="text-sm font-bold ' + cls + '">' + label + '</div>' +
+        '  <button type="button" onclick="closeModal()" class="mt-3 px-5 py-2 rounded-xl bg-slate-700 text-white text-xs font-bold">Đóng</button>' +
+        '</div>'
+      );
+    }
+
+    function startDraftPhase() {
+      clearAllTimers();
+      var pool = shuffle(SURVIVOR_POOL.slice());
+      var byPlayer = {};
+      appState.lobbyPlayers.forEach(function (lp) {
+        if (pool.length < 4) pool = pool.concat(shuffle(SURVIVOR_POOL.slice()));
+        var opts = pool.splice(0, 4);
+        byPlayer[lp.id] = {
+          options: opts,
+          selectedIds: lp.isHuman ? [] : [opts[0].id, opts[1].id],
+          confirmed: !lp.isHuman
+        };
+      });
+      draftState = { byPlayer: byPlayer, timeLeft: 60, timerId: null };
+      appState.screen = 'draft';
+      broadcastState();
+      draftState.timerId = setInterval(function () {
+        if (!draftState || appState.screen !== 'draft') { clearAllTimers(); return; }
+        draftState.timeLeft--;
+        var el = document.getElementById('draftTimerBadge');
+        if (el) el.textContent = '⏱ ' + formatTimer(draftState.timeLeft);
+        if (draftState.timeLeft <= 0) {
+          startGameFromDraft();
+        }
+      }, 1000);
+      render();
+    }
+
+    function toggleDraftPick(svId) {
+      if (!draftState) return;
+      var entry = draftState.byPlayer[appState.myId];
+      if (!entry || entry.confirmed) return;
+      var idx = entry.selectedIds.indexOf(svId);
+      if (idx >= 0) entry.selectedIds.splice(idx, 1);
+      else if (entry.selectedIds.length < 2) entry.selectedIds.push(svId);
+      render();
+    }
+
+    function confirmDraftPick() {
+      if (!draftState) return;
+      var entry = draftState.byPlayer[appState.myId];
+      if (!entry || entry.selectedIds.length !== 2) return;
+      entry.confirmed = true;
+      broadcastState();
+      var allDone = appState.lobbyPlayers.every(function (lp) {
+        return draftState.byPlayer[lp.id] && draftState.byPlayer[lp.id].confirmed;
+      });
+      if (allDone) startGameFromDraft();
+      else render();
+    }
+
+    function startGameFromDraft() {
+      if (!draftState) return;
+      clearAllTimers();
+      var isRookie = appState.gameMode === 'rookie';
+      var obj = OBJECTIVES.find(function (o) { return o.id === appState.objectiveId; }) || OBJECTIVES[0];
+      var crisis = CRISES[Math.floor(Math.random() * CRISES.length)];
+      var starterDeck = shuffle(STARTER_DECK_TEMPLATE.slice());
+      var players = appState.lobbyPlayers.map(function (lp) {
+        var entry = draftState.byPlayer[lp.id];
+        var chosen = entry ? entry.options.filter(function (o) { return entry.selectedIds.indexOf(o.id) >= 0; }) : [];
+        if (chosen.length < 2 && entry) chosen = entry.options.slice(0, 2);
+        var survivors = chosen.map(function (c, i) {
+          return {
+            uid: lp.id + '_sv' + i,
+            name: c.name,
+            role: c.role,
+            influence: c.influence,
+            atk: c.atk,
+            search: c.search,
+            skill: c.skill,
+            locId: 'colony',
+            wounds: [],
+            maxWounds: c.name === 'Buddy Davis' ? 4 : 3,
+            movedThisRound: false,
+            weapon: null,
+            gear: null
+          };
+        });
+        var hand = [];
+        for (var k = 0; k < 5; k++) {
+          hand.push(makeCard(starterDeck[k % starterDeck.length]));
+        }
+        return {
+          id: lp.id,
+          name: lp.name,
+          isHuman: lp.isHuman,
+          survivors: survivors,
+          activeSurvivorUid: survivors[0] ? survivors[0].uid : null,
+          dice: [rollD6(), rollD6(), rollD6()],
+          hand: hand
+        };
+      });
+
+      var gateCount = isRookie ? 2 : 6;
+      var gates = [];
+      for (var gi = 1; gi <= gateCount; gi++) {
+        gates.push({ id: gi, zombies: gi <= 2 ? 1 : 0, barricades: gi === 1 ? 1 : 0, maxZ: 3 });
+      }
+
+      var locTemplates = isRookie ? ALL_OUTSIDE_LOCATIONS.slice(0, 2) : ALL_OUTSIDE_LOCATIONS;
+      var outsideLocs = locTemplates.map(function (t) {
+        var deck = [];
+        for (var d = 0; d < 12; d++) deck.push(makeCard(OUTSIDE_DECK_TEMPLATE[d % OUTSIDE_DECK_TEMPLATE.length]));
+        return { id: t.id, name: t.name, maxZ: t.maxZ, maxS: t.maxS, zombies: 1, barricades: 0, noise: 0, maxNoise: 4, deck: shuffle(deck) };
+      });
+
+      appState.game = {
+        objective: obj,
+        crisis: crisis,
+        crisisContrib: [],
+        roundsLeft: obj.rounds,
+        morale: 6,
+        food: 4,
+        starvation: 0,
+        waste: 0,
+        exileCount: 0,
+        zombiesKilled: 0,
+        currentTurnIdx: 0,
+        colonyGates: gates,
+        outsideLocs: outsideLocs,
+        players: players,
+        lastLog: 'Ván đấu bắt đầu! Hãy thực hiện hành động đầu tiên.'
+      };
+      draftState = null;
+      appState.viewedPlayerIdx = 0;
+      appState.screen = 'game';
+      startTurnTimer();
+      broadcastState();
+      render();
+    }
+
+    function renderDraftScreen() {
+      if (!draftState) return '';
+      var entry = draftState.byPlayer[appState.myId];
+      var statusChips = appState.lobbyPlayers.map(function (lp) {
+        var e = draftState.byPlayer[lp.id];
+        var done = e && e.confirmed;
+        return '<span class="px-2.5 py-1 rounded-full text-xs font-bold border ' + (done ? 'bg-emerald-950 border-emerald-400 text-emerald-300' : 'bg-slate-900 border-slate-700 text-slate-400') + '">' + (done ? '✓ ' : '⏳ ') + escapeHtml(lp.name) + '</span>';
+      }).join('');
+
+      var cardsHtml = entry ? entry.options.map(function (c) {
+        var sel = entry.selectedIds.indexOf(c.id) >= 0;
+        return (
+          '<button type="button" onclick="toggleDraftPick(\'' + c.id + '\')" class="text-left p-3.5 rounded-2xl border transition ' + (sel ? 'bg-sky-950/70 border-sky-400 shadow-lg' : 'bg-slate-950/80 border-slate-700 hover:border-slate-500') + '">' +
+          '  <div class="flex items-start justify-between gap-2"><div><div class="text-sm font-black text-white">' + escapeHtml(c.name) + '</div><div class="text-xs text-slate-400">' + escapeHtml(c.role) + '</div></div><span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ' + (sel ? 'bg-sky-500 text-white' : 'bg-slate-800 text-slate-300') + '">' + (sel ? '✓ Đã chọn' : 'Chọn') + '</span></div>' +
+          '  <div class="mt-2 flex gap-1.5 text-[10px] font-bold"><span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-300">AH ' + c.influence + '</span><span class="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300">Công ' + c.atk + '+</span><span class="px-1.5 py-0.5 rounded bg-sky-950 text-sky-300">Tìm ' + c.search + '+</span></div>' +
+          '  <div class="mt-2 text-xs text-amber-200">⭐ ' + escapeHtml(c.skill) + '</div>' +
+          '</button>'
+        );
+      }).join('') : '';
+
+      var canConfirm = entry && !entry.confirmed && entry.selectedIds.length === 2;
+      return (
+        '<div class="min-h-screen flex items-center justify-center p-4">' +
+        '  <div class="w-full max-w-3xl space-y-4 text-center">' +
+        '    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950 border border-amber-500 text-amber-300 font-mono text-xs font-black"><span id="draftTimerBadge">⏱ ' + formatTimer(draftState.timeLeft) + '</span></div>' +
+        '    <h2 class="text-2xl sm:text-3xl font-black text-white">CHỌN 2 / 2 NHÂN VẬT KHỞI ĐẦU</h2>' +
+        '    <div class="flex flex-wrap justify-center gap-1.5">' + statusChips + '</div>' +
+        '    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">' + cardsHtml + '</div>' +
+        '    <button type="button" onclick="confirmDraftPick()" ' + (!canConfirm ? 'disabled' : '') + ' class="px-8 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-slate-950 font-black text-sm shadow-lg">' + (entry && entry.confirmed ? 'Đang chờ người chơi khác...' : 'VÀO VÁN ĐẤU (' + (entry ? entry.selectedIds.length : 0) + '/2)') + '</button>' +
+        '  </div>' +
+        '</div>'
+      );
+    }
+
+    function startTour10() {
+      tourState.active = true;
+      tourState.step = 0;
+      render();
+      scrollToTourTarget();
+    }
+
+    function nextTourStep(delta) {
+      if (!tourState.active) return;
+      tourState.step += delta;
+      if (tourState.step < 0) tourState.step = 0;
+      if (tourState.step >= TOUR_STEPS_10.length) {
+        tourState.active = false;
+        showToast('Đã hoàn thành Hướng dẫn 10 bước!', 'good');
+      }
+      render();
+      scrollToTourTarget();
+    }
+
+    function closeTour10() {
+      tourState.active = false;
+      render();
+    }
+
+    function scrollToTourTarget() {
+      if (!tourState.active) return;
+      var st = TOUR_STEPS_10[tourState.step];
+      if (!st) return;
+      var el = document.getElementById(st.id);
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function tourCls(id) {
+      if (!tourState.active) return '';
+      var st = TOUR_STEPS_10[tourState.step];
+      return (st && st.id === id) ? ' tour-glow' : '';
+    }
+
+    function renderTourOverlay() {
+      if (!tourState.active) return '';
+      var st = TOUR_STEPS_10[tourState.step];
+      if (!st) return '';
+      return (
+        '<div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[55] w-[92%] max-w-lg rounded-2xl border-2 border-amber-400 bg-slate-950/95 p-4 shadow-2xl">' +
+        '  <div class="flex items-start justify-between gap-2 mb-1.5">' +
+        '    <h4 class="text-sm font-black text-amber-300">🎓 ' + escapeHtml(st.title) + '</h4>' +
+        '    <button type="button" onclick="closeTour10()" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-xs font-bold hover:text-white">✕</button>' +
+        '  </div>' +
+        '  <p class="text-xs text-slate-200 leading-relaxed mb-3">' + escapeHtml(st.desc) + '</p>' +
+        '  <div class="flex items-center justify-between gap-2">' +
+        '    <button type="button" onclick="nextTourStep(-1)" ' + (tourState.step === 0 ? 'disabled' : '') + ' class="px-3 py-1.5 rounded-lg bg-slate-800 disabled:opacity-40 text-white text-xs font-bold">← Trước</button>' +
+        '    <span class="text-[11px] font-bold text-slate-400">' + (tourState.step + 1) + ' / ' + TOUR_STEPS_10.length + '</span>' +
+        '    <button type="button" onclick="nextTourStep(1)" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black">' + (tourState.step === TOUR_STEPS_10.length - 1 ? 'Hoàn tất ✓' : 'Tiếp theo →') + '</button>' +
+        '  </div>' +
+        '</div>'
+      );
+    }
+
+    /* =========================================================================
        9. GIAO DIỆN TRONG GAME (2 CỘT + ĐỒNG HỒ + HƯỚNG DẪN 10 BƯỚC)
        ========================================================================= */
     function renderGameScreen() {
@@ -983,38 +1068,37 @@
       }).join('');
 
       var diceHtml = viewP.dice.map(function (v) {
-        return '<span class="w-8 h-8 rounded-lg bg-slate-950 border border-slate-600 text-white font-black text-sm flex items-center justify-center">' + v + '</span>';
+        return '<span class="w-8 h-8 rounded-lg bg-slate-950 border border-slate-600 flex items-center justify-center text-sm font-black text-white">' + v + '</span>';
       }).join('');
 
+      var actBtn = function (label, onclick, cls) {
+        return '<button type="button" onclick="' + onclick + '" ' + (!myActable ? 'disabled' : '') + ' class="px-2.5 py-2 rounded-xl border text-xs font-black transition ' + (myActable ? cls + ' hover:brightness-110' : 'bg-slate-900 border-slate-800 text-slate-500 opacity-60 cursor-not-allowed') + '">' + label + '</button>';
+      };
+
       var handHtml = viewP.hand.map(function (c, i) {
-        var isFuelActive = appState.fuelMoveCardIdx === i;
         return (
           '<div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-700 space-y-1.5">' +
-          '  <div class="text-[9px] font-black uppercase text-sky-400">' + escapeHtml(c.type) + '</div>' +
+          '  <div class="text-[10px] font-black uppercase text-sky-400">' + escapeHtml(c.type) + '</div>' +
           '  <div class="text-xs font-bold text-white">' + escapeHtml(c.name) + '</div>' +
           '  <div class="text-[10px] text-slate-400">' + escapeHtml(c.desc) + '</div>' +
           '  <div class="flex gap-1.5 pt-1">' +
-          '    <button type="button" onclick="useCard(' + i + ')" ' + (!myActable ? 'disabled' : '') + ' class="flex-1 py-1 rounded-lg text-[11px] font-bold ' + (isFuelActive ? 'bg-amber-500 text-slate-950' : (myActable ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-500')) + '">' + (isFuelActive ? 'Thôi' : (c.type === 'WEAPON' || c.type === 'GEAR' ? 'Gắn' : 'Dùng')) + '</button>' +
-          '    <button type="button" onclick="contributeCard(' + i + ')" ' + (!myActable ? 'disabled' : '') + ' class="flex-1 py-1 rounded-lg text-[11px] font-bold ' + (myActable ? 'bg-amber-600 text-white' : 'bg-slate-800 text-slate-500') + '">Góp</button>' +
+          '    <button type="button" onclick="useCard(' + i + ')" ' + (!myActable ? 'disabled' : '') + ' class="flex-1 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-[11px] font-bold">' + (appState.fuelMoveCardIdx === i ? 'Thôi' : 'Dùng') + '</button>' +
+          '    <button type="button" onclick="contributeCard(' + i + ')" ' + (!myActable ? 'disabled' : '') + ' class="flex-1 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-[11px] font-bold">Góp</button>' +
           '  </div>' +
           '</div>'
         );
       }).join('');
 
-      var actBtn = function (label, fn, colorCls) {
-        return '<button type="button" onclick="' + fn + '" ' + (!myActable ? 'disabled' : '') + ' class="py-2 rounded-xl border text-xs font-bold ' + (myActable ? colorCls : 'bg-slate-800/60 border-slate-700 text-slate-500') + '">' + label + '</button>';
-      };
-
       return (
         '<div class="min-h-screen flex flex-col">' +
-        '  <header class="sticky top-0 z-30 glass border-b border-slate-700 px-3 py-2 flex flex-wrap items-center justify-between gap-2">' +
-        '    <div id="hud-resources" class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold' + tourCls('hud-resources') + '">' +
-        '      <span class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-sky-300">⌛ Vòng: ' + g.roundsLeft + '</span>' +
-        '      <span class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-amber-300">🔥 Tinh thần: ' + g.morale + '/10</span>' +
-        '      <span class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-emerald-300">🥫 Lương: ' + g.food + '/10</span>' +
-        '      <span class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-rose-300">🍽️ Đói: ' + g.starvation + '/5</span>' +
-        '      <span class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300">🗑️ Rác: ' + g.waste + '/10</span>' +
-        (appState.gameMode === 'rookie' ? '<span class="px-2 py-1 rounded-lg bg-lime-950 border border-lime-500 text-lime-300">🎯 Diệt: ' + g.zombiesKilled + '/6</span>' : '') +
+        '  <header id="hud-resources" class="sticky top-0 z-30 glass px-3 py-2 flex flex-wrap items-center justify-between gap-2 border-b border-slate-700' + tourCls('hud-resources') + '">' +
+        '    <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">' +
+        '      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-sky-300">⏳ Vòng: ' + g.roundsLeft + '</span>' +
+        '      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-amber-300">🔥 Tinh thần: ' + g.morale + '/10</span>' +
+        '      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-emerald-300">🥫 Lương: ' + g.food + '/10</span>' +
+        '      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-rose-300">🍽️ Đói: ' + g.starvation + '/5</span>' +
+        '      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300">🗑️ Rác: ' + g.waste + '/10</span>' +
+        (appState.gameMode === 'rookie' ? '<span class="px-2.5 py-1 rounded-lg bg-lime-950 border border-lime-500 text-lime-300">🎯 Diệt Zombie: ' + g.zombiesKilled + '/6</span>' : '') +
         '      ' + timerBadgeHtml +
         '    </div>' +
         '    <div class="flex items-center gap-1.5">' +
@@ -1075,6 +1159,62 @@
       );
     }
 
+    function createRoom() {
+      var nameEl = document.getElementById('homeNameInput');
+      appState.playerName = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : generateRandomName();
+      appState.roomCode = String(Math.floor(1000 + Math.random() * 9000));
+      initLobbyPlayers();
+      appState.screen = 'lobby';
+      initOnlineHost(appState.roomCode);
+      render();
+    }
+
+    function joinRoom() {
+      var nameEl = document.getElementById('homeNameInput');
+      var codeEl = document.getElementById('homeCodeInput');
+      appState.playerName = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : generateRandomName();
+      var code = (codeEl && codeEl.value.trim()) ? codeEl.value.trim().replace(/[^0-9A-Za-z]/g, '') : '';
+      if (!code) { showToast('Vui lòng nhập mã phòng!', 'bad'); return; }
+      appState.roomCode = code.toUpperCase();
+      initLobbyPlayers();
+      appState.screen = 'lobby';
+      initOnlineClient(appState.roomCode, { id: appState.myId, name: appState.playerName, isHuman: true, ready: true });
+      render();
+    }
+
+    function renderHomeScreen() {
+      var badge = appState.netStatus === 'host'
+        ? '<span class="text-emerald-300">🟢 Online (Host)</span>'
+        : (appState.netStatus === 'client'
+          ? '<span class="text-emerald-300">🟢 Online (Đã kết nối)</span>'
+          : (appState.netStatus === 'connecting'
+            ? '<span class="text-amber-300">🟡 Đang kết nối...</span>'
+            : '<span class="text-slate-300">• Sẵn sàng (Online P2P / Local Bot)</span>'));
+      return (
+        '<div class="min-h-screen flex items-center justify-center p-4">' +
+        '  <div class="glass w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4">' +
+        '    <div class="text-center">' +
+        '      <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white">DEAD OF WINTER</h1>' +
+        '      <p class="text-xs font-extrabold tracking-widest text-sky-400 mt-1">KHÔNG NGÃ RẼ • RỦI RO 9/3</p>' +
+        '      <div class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-[11px] font-bold">' + badge + '</div>' +
+        '    </div>' +
+        '    <div class="space-y-2">' +
+        '      <label class="block text-xs font-bold text-slate-300">Tên người chơi</label>' +
+        '      <input id="homeNameInput" type="text" value="' + escapeHtml(appState.playerName) + '" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm outline-none focus:border-sky-400" />' +
+        '    </div>' +
+        '    <div class="space-y-2">' +
+        '      <label class="block text-xs font-bold text-slate-300">Nhập mã phòng</label>' +
+        '      <div class="flex gap-2">' +
+        '        <input id="homeCodeInput" type="text" value="' + escapeHtml(appState.joinInput) + '" placeholder="Ví dụ: 1234" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm outline-none focus:border-sky-400" />' +
+        '        <button type="button" onclick="joinRoom()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-black">Vào phòng</button>' +
+        '      </div>' +
+        '    </div>' +
+        '    <button type="button" onclick="createRoom()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 text-white font-black text-sm shadow-lg">TẠO PHÒNG MỚI →</button>' +
+        '  </div>' +
+        '</div>'
+      );
+    }
+
     function render() {
       var appEl = document.getElementById('app');
       if (!appEl) return;
@@ -1087,6 +1227,11 @@
     }
 
     window.onload = function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var rm = params.get('room');
+        if (rm) appState.joinInput = rm.replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+      } catch (e) {}
       render();
     };
   </script>
